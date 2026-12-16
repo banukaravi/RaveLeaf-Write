@@ -1,0 +1,49 @@
+name: Publish Android 0.1.0 preview 1
+on:
+  push:
+    branches: [publish-android-0.1.0-preview.1]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: android-v0.1.0-preview.1
+      SOURCE: f7eb8574b970560bcfb2c6a4312608fd49e9570e
+      APK: RaveLeaf-Write-0.1.0-preview.1-debug.apk
+    steps:
+      - name: Check existing releases and tags
+        run: |
+          gh release list --limit 10
+          if gh release view "$TAG" >/dev/null 2>&1 || gh api "repos/$GH_REPO/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag or release already exists"
+            exit 1
+          fi
+      - name: Verify the original Actions artifact and APK
+        run: |
+          set -eu
+          gh api "repos/$GH_REPO/actions/artifacts/17042426059/zip" > artifact.zip
+          echo '0c17b9c6685fabb503ec272c34330482157c291a5e06caa7fbac2cf25d92de3b  artifact.zip' | sha256sum --check
+          unzip -p artifact.zip app-debug.apk > "$APK"
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          "$tools/apksigner" verify "$APK"
+          "$tools/aapt" dump badging "$APK" > badging.txt
+          head -1 badging.txt
+          grep -q "^package: name='org.raveleaf.write'.*versionName='0.1.0'" badging.txt
+          sha256sum "$APK" | tee SHA256SUMS.txt
+      - name: Publish the verified APK as a prerelease
+        run: |
+          set -eu
+          cat > notes.md <<'EOF'
+          Android preview for testing. Download the APK under Assets and open it on your Android device.
+
+          This build includes touch editing, academic tools, templates and local drafts. Use the save icon to export important drafts before clearing app data or uninstalling. Future debug builds may use a different signing key and require reinstalling.
+
+          This APK is debug-signed. The automated editor checks passed. Physical device testing is pending.
+          EOF
+          gh release create "$TAG" "$APK" SHA256SUMS.txt --target "$SOURCE" --prerelease --latest=false --title "RaveLeaf Write 0.1.0 · Android preview 1" --notes-file notes.md
+          gh release view "$TAG" --json url,isDraft,isPrerelease,assets --jq '{url,isDraft,isPrerelease,files:[.assets[]|{name,size,state}]}'
