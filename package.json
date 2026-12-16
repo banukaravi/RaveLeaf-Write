@@ -1,7 +1,7 @@
 {
   "name": "raveleaf-write",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -85,6 +85,12 @@
     "win": {
       "icon": "electron/raveleaf-write.ico",
       "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
     },
     "extraFiles": [
       {
