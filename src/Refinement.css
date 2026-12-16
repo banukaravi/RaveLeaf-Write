@@ -1,0 +1,59 @@
+dialog.preferences.app {
+  width:min(760px,94vw);height:min(550px,91vh);margin:auto;padding:0;
+  border:1px solid var(--border);border-radius:16px;background:var(--bg-surface);
+  box-shadow:0 22px 90px #10163042;font-size:14px;
+}
+dialog.preferences:not([open]) {display:none}
+dialog.preferences[open] {display:grid;grid-template-columns:clamp(140px,23vw,190px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.preferences::backdrop {background:#10163060}
+.preferences nav {padding:19px 10px;background:var(--bg-hover);overflow:auto}
+.preferences h2 {font-size:18px;margin:0;text-transform:capitalize}
+.preferences nav h2 {margin:0 12px 20px}
+.preferences button {padding:8px 11px;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.preferences nav button {width:100%;justify-content:flex-start;text-transform:capitalize;margin:2px 0}
+.preferences nav button[aria-pressed=true] {background:var(--bg-active);color:var(--accent);font-weight:600}
+.preferences main {min-height:0;display:flex;flex-direction:column;min-width:0}
+.preferences :is(header,footer,label,.copy-row,.order-row) {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.preferences :is(header,footer) {padding:12px 22px;border-bottom:1px solid var(--border)}
+.preferences footer {border-top:1px solid var(--border);color:var(--text-secondary);font-size:13px}
+.preferences footer button {background:#574bd5;color:white;min-width:80px}
+.preferences footer button:hover {background:#4437bc}
+.preference-body {flex:1;overflow:auto;padding:14px 24px 24px}
+.preference-body h3 {font-size:14px;margin:18px 0 6px;color:var(--accent)}
+.preference-body h3:first-child {margin-top:4px}
+.preference-body :is(label,.copy-row,.order-row) {min-height:44px;border-bottom:1px solid var(--border)}
+.preference-body input {accent-color:#574bd5;width:18px;height:18px;flex:none}
+.preference-body select {padding:5px 10px;border:1px solid var(--border-strong);background:var(--bg-surface);min-width:140px}
+.preference-body p,.copy-row small {color:var(--text-secondary);line-height:1.55;font-size:13px}
+.preference-body .order-row label {flex:1;justify-content:flex-start;text-transform:capitalize;border:none}
+.preferences .preference-link,.copy-row button {background:var(--bg-active);color:var(--accent);margin:10px 0;flex:none}
+.copy-row div {min-width:0}
+.copy-row :is(strong,small) {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.script-sample {background:var(--bg-hover);border-radius:8px;padding:16px;display:flex;gap:16px;flex-wrap:wrap;font-family:"Nirmala UI","Iskoola Pota",Latha,sans-serif}
+.app :is(button,input,select,textarea,a,[tabindex]):not(.ProseMirror):focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+@media screen {
+  .high-contrast .app {--text-primary:#090919;--text-secondary:#26263c;--border:#7b7b91;--border-strong:#484866;--accent:#3423af}
+  .high-contrast .app.dark {--text-primary:#fff;--text-secondary:#eff2ff;--border:#8993ae;--border-strong:#ced5eb;--accent:#dbd6ff}
+  .large-ui .app :is(.toolbar-btn,.ribbon-tab,.doc-tab button,.preference-body label,select) {font-size:15px;min-height:30px}
+  .large-ui .ribbon-tabs {overflow-x:auto}
+  .app.focus-mode .statusbar {display:none}
+  .app.dark .ProseMirror ::selection {background:#6654b9;color:white}
+  .light-sheet .app.dark .paper-stack {--bg-surface:white;--text-primary:#242b3e;--text-secondary:#5d677d;--border:#e1e5ed;color-scheme:light}
+  .light-sheet .app.dark .paper-stack .ProseMirror {color:#242b3e}
+  .light-sheet .app.dark .paper-stack .ProseMirror :is(h1,h2,h3) {color:var(--heading-color)}
+}
+@media print {
+  dialog.preferences[open] {display:none}
+  .paper-stack .ProseMirror > :last-child {margin-bottom:0}
+}
+
+.about-brand {display:flex;align-items:center;gap:15px;padding:8px 0}
+.about-brand strong {font-size:23px;letter-spacing:-.5px}
+.about-write p {margin:5px 0 12px}
+.about-brand p {margin:3px 0 0}
+.about-write details {border-top:1px solid var(--border)}
+.about-write summary {cursor:pointer;padding:12px 0;font-weight:600;overflow-wrap:anywhere}
+.about-write summary:hover,.about-write summary:focus-visible {color:var(--accent)}
+.about-write details details summary {font-size:13px;padding:9px 4px}
+.about-write pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;font-family:inherit;line-height:1.55;background:var(--bg-hover);color:inherit;padding:14px;border-radius:8px;margin:0 0 12px}
+.about-write input[type=search] {display:block;width:100%;height:36px;border-radius:7px;padding:0 10px;border:1px solid var(--border-strong);background:var(--bg-surface);color:inherit;margin:10px 0}

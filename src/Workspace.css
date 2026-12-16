@@ -1,0 +1,90 @@
+.doc-tabs {
+  display:flex; align-items:center; overflow-x:auto; flex:none;
+  background:var(--bg-hover); border-bottom:1px solid var(--border); padding:4px 16px 0;
+}
+.doc-tab {display:flex; align-items:center; color:var(--text-secondary); border-radius:7px 7px 0 0; flex:none}
+.doc-tab.current {background:var(--bg-surface); color:var(--accent)}
+.doc-tab button:first-child {max-width:215px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.doc-tabs button {font-size:12px}
+.mode-strip, [role=alert] {display:flex; align-items:center; justify-content:center; gap:14px; padding:5px; background:var(--bg-surface)}
+[role=alert] {background:#ffecbf; color:#6c3900}
+.app:is(.focus-mode,.preview) :is(.doc-tabs,.toolbar,.ribbon-tabs,.toc-panel,.right-sidebar,.title-bar) {display:none}
+.app.preview .paper-stack {--bg-surface:white; --text-primary:#242b3e; --text-secondary:#5d677d; color-scheme:light}
+.app.preview .ProseMirror {color:#242b3e; cursor:default}
+.app.preview .ProseMirror :is(h1,h2,h3) {color:var(--heading-color)}
+.inline-label input[type=number] {width:64px; border-radius:5px; border:1px solid var(--border); padding:4px; background:var(--bg-surface)}
+.toolbar input[type=color]:not(.color-input) {width:28px; height:24px; vertical-align:middle; border:0; background:none}
+.toolbar.contextual {z-index:1; background:var(--bg-hover); font-size:12px}
+.find-bar {flex-wrap:wrap; max-width:1100px}
+.find-bar button[aria-pressed=true] {background:var(--bg-active)}
+.bubble {display:flex; background:var(--bg-surface,white); color:var(--text-primary,#242b3e); padding:4px; border:1px solid var(--border); border-radius:8px; box-shadow:0 4px 15px #19253522}
+.table-picker {width:222px; grid-template-columns:repeat(10,1fr); gap:3px; padding:10px}
+.table-picker span {grid-column:1/-1; padding-bottom:4px}
+.table-picker button {padding:0; min-height:17px; border:1px solid var(--border-strong); border-radius:3px}
+.table-picker button.active {border-color:var(--accent)}
+.paper-stack {--sheet-gap:24px}
+.ruler {
+  position:absolute; top:-19px; width:100%; height:15px; z-index:2;
+  background:repeating-linear-gradient(90deg,var(--border-strong) 0 1px, transparent 1px 9.6px) bottom / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg,var(--text-secondary) 0 1px, transparent 1px 96px) bottom / 100% 10px no-repeat,var(--bg-surface);
+}
+.ruler.vertical {
+  left:-19px; top:0; height:100%; width:15px;
+  background:repeating-linear-gradient(var(--border-strong) 0 1px, transparent 1px 9.6px) right / 5px 100% no-repeat,
+    repeating-linear-gradient(var(--text-secondary) 0 1px, transparent 1px 96px) right / 10px 100% no-repeat,var(--bg-surface);
+}
+.ruler button {position:absolute; height:15px; min-height:0; width:10px; padding:0; background:var(--accent); cursor:ew-resize; touch-action:none}
+.ruler.vertical button {width:15px; height:10px; cursor:ns-resize}
+.ProseMirror .picture {display:block; position:relative; width:fit-content; max-width:100%; margin-bottom:10px}
+.ProseMirror .picture img {width:100%; max-height:var(--body-height); object-fit:contain; margin:0}
+.picture.ProseMirror-selectednode {outline:2px solid var(--accent)}
+.picture:is(:hover,.ProseMirror-selectednode) .resize-grip {
+  position:absolute; width:13px; height:13px; border-radius:3px;
+  background:var(--accent); border:2px solid white; cursor:nwse-resize; touch-action:none;
+}
+.ProseMirror ol ol {list-style-type:lower-alpha}
+.ProseMirror ol ol ol {list-style-type:lower-roman}
+.ProseMirror tr.flow-gap {background:var(--bg-canvas)}
+.ProseMirror .tableWrapper {overflow-x:auto}
+.ProseMirror table {overflow-wrap:anywhere}
+.ProseMirror .column-resize-handle {cursor:col-resize}
+.ProseMirror.resize-cursor {cursor:col-resize}
+.statusbar {gap:16px}
+.statusbar select {min-height:24px}
+@media print {
+  body, section:not([hidden]), .app, .workspace, .page-scroll {
+    display:block; height:auto; overflow:visible; padding:0; margin:0; background:white;
+  }
+  section[hidden],.app > :not(.workspace), .workspace > :not(.page-scroll),
+  .ruler, .resize-grip, .column-resize-handle, [data-tippy-root],.ProseMirror .selectedCell:after {display:none!important}
+  .paper-stack {
+    --sheet-gap:0px; --bg-surface:white; --text-secondary:#5d677d; --text-primary:#242b3e;
+    --bg-canvas:white; --border-strong:#c8cfdd; --bg-hover:#f1f3f8;
+    color-scheme:light; zoom:1!important; min-height:0!important;
+    height:calc(var(--pages) * var(--paper-height)); margin:0; print-color-adjust:exact;
+  }
+  .paper {box-shadow:none}
+  .app .paper-stack .ProseMirror {color:#242b3e}
+  .app .paper-stack .ProseMirror :is(h1,h2,h3) {color:var(--heading-color)}
+  .ProseMirror .picture {outline:none}
+  .page-header input,.page-footer input {color:#5d677d; background:transparent!important}
+  .page-header input::placeholder,.page-footer input::placeholder {color:transparent!important}
+  .ProseMirror .tableWrapper {overflow:visible}
+}
+
+.resize-grip:is(.nw,.ne) { top:-5px }
+.resize-grip:is(.sw,.se) { bottom:-5px }
+.resize-grip:is(.nw,.sw) { left:-5px }
+.resize-grip:is(.ne,.se) { right:-5px }
+.picture:is(:hover,.ProseMirror-selectednode) .resize-grip:is(.ne,.sw) { cursor:nesw-resize }
+.ruler small { position:absolute; font:9px/10px "Segoe UI",sans-serif; color:var(--text-secondary); pointer-events:none }
+.ruler button { z-index:1 }
+.ruler button:is(:active,:focus-visible)::after {
+  content:attr(data-value); position:absolute; top:18px; left:0; white-space:nowrap;
+  background:var(--text-primary); color:var(--bg-surface); padding:4px 7px; border-radius:5px; font-size:11px;
+}
+.ruler.vertical button:is(:active,:focus-visible)::after { top:0; left:18px }
+.ruler:has(button:is(:active,:focus-visible)) { z-index:3 }
+.spacing-control {gap:4px; margin:0 3px; font-size:12px}
+.doc-tabs .doc-tab.current {box-shadow:inset 0 2px var(--accent)}
+.doc-tabs .doc-tab-new {position:sticky;right:0; background:var(--bg-hover)}

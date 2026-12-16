@@ -1,0 +1,68 @@
+.templates {grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1060px){
+  .templates {gap:10px}
+  .template {font-size:12px}
+  .template-cover {height:144px}
+  .mini-sheet {width:67%}
+  .ribbon-tabs .ribbon-tab {padding-inline:8px}
+  .ribbon-tabs .panel-toggle {padding-inline:6px}
+}
+.academic-bar>button {font-size:12px; padding-inline:8px}
+.academic-dialog {
+  width:min(480px,90vw); padding:20px; background:var(--bg-surface);
+  color:var(--text-primary); border:1px solid var(--border); border-radius:14px;
+  box-shadow:0 20px 55px #0d18362b;
+}
+.academic-dialog::backdrop {background:#161d334a}
+.academic-dialog header,.academic-dialog footer {display:flex;align-items:center;gap:10px}
+.academic-dialog header {justify-content:space-between; font-size:17px}
+.academic-dialog footer {justify-content:flex-end;margin-top:14px}
+.academic-dialog p {color:var(--text-secondary);line-height:1.55}
+.academic-dialog :is(select,textarea) {
+  display:block;width:100%;font:inherit;border:1px solid var(--border-strong);border-radius:7px;
+  margin:10px 0;padding:8px;background:var(--bg-surface);color:inherit;resize:vertical;
+}
+.academic-dialog output {display:block;overflow:auto;padding:15px;background:var(--bg-hover);font-size:20px;text-align:center;border-radius:7px}
+.academic-dialog form>div {margin:6px 0;display:flex;flex-wrap:wrap;gap:5px}
+.academic-dialog form>div button {background:var(--bg-hover);font:12px Consolas,monospace}
+[data-academic] {cursor:pointer}
+[data-academic].ProseMirror-selectednode, [data-index].ProseMirror-selectednode {outline:2px solid var(--accent)}
+[data-academic="figure"],[data-academic="table"] {font-size:10.5pt;font-style:italic;overflow-wrap:anywhere}
+[data-academic="citation"],[data-academic="reference"] {color:var(--accent)}
+[data-academic="footnote"],[data-academic="endnote"] {font-size:.75em;vertical-align:super;line-height:0;color:var(--accent)}
+[data-academic="equation"] math {font-size:1.15em;math-style:normal}
+[data-index] {padding-bottom:12px}
+[data-index]>strong {display:block;font-size:17pt;line-height:1.5;margin-bottom:12px;color:var(--heading-color)}
+[data-entry] {display:flex;align-items:baseline;gap:7px;line-height:1.5;padding-bottom:6px;overflow-wrap:anywhere}
+[data-entry][data-level="2"] {padding-left:18px}
+[data-entry][data-level="3"] {padding-left:36px}
+[data-entry][data-sheet]:not([data-sheet=""])::before {content:"";order:1;flex:1;min-width:12px;border-bottom:1px dotted var(--text-secondary)}
+[data-entry][data-sheet]::after {content:attr(data-sheet);order:2;font-variant-numeric:tabular-nums}
+[data-entry]:not([data-target="-1"]) {cursor:pointer}
+[data-entry]:not([data-target="-1"]):hover {color:var(--accent)}
+.footnote-box {position:absolute;z-index:1;pointer-events:none;border-top:1px solid var(--border-strong);padding-top:5px}
+.footnote-text {font:12px/16px Calibri,"Segoe UI",sans-serif;overflow-wrap:anywhere;padding-bottom:3px;white-space:pre-wrap}
+@media print {
+  .paper-stack [data-academic],.paper-stack [data-entry],.paper-stack [data-index]>strong {color:inherit!important;outline:none}
+}
+
+.ProseMirror [data-chapter-label]::before {content:attr(data-chapter-label)}
+.academic-dialog.reference-manager {width:min(750px,92vw);max-height:85vh;overflow:auto}
+.source-actions,.source-list>div {display:flex;gap:8px;align-items:center;padding:10px 0}
+.source-actions {flex-wrap:wrap}
+.source-actions input,.source-list>div>div {min-width:0;flex:1;overflow-wrap:anywhere}
+.source-actions label {cursor:pointer;color:var(--accent)}
+.source-list {max-height:48vh;overflow:auto}
+.source-list>div {border-top:1px solid var(--border)}
+.source-list small {display:block;color:var(--text-secondary);margin-top:4px}
+.reference-manager input:not([hidden]) {background:var(--bg-surface);color:inherit;border:1px solid var(--border-strong);padding:8px;border-radius:6px}
+.reference-manager form .source-fields {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.source-fields label {display:grid;gap:4px;min-width:0}
+.source-fields label:nth-child(2),.source-fields label:nth-child(3) {grid-column:1/-1}
+.source-fields input {min-width:0}
+.reference-manager .source-fields select {margin:0;width:100%}
+.reference-manager form output {font-size:14px;text-align:left;margin:12px 0;overflow-wrap:anywhere}
+.symbols section button {font:18px Cambria,serif;min-width:32px;margin:2px;background:var(--bg-hover)}
+.academic-bar button[aria-pressed=true] {background:var(--accent);color:white}
+[data-entry="sources"]>span {padding-left:24px;text-indent:-24px}
+.templates {grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}

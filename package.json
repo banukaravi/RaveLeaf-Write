@@ -1,0 +1,108 @@
+{
+  "name": "raveleaf-write",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "electron:dev": "concurrently --kill-others \"npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:verbose": "concurrently --kill-others \"npm run dev\" \"wait-on http://localhost:5173 && electron . --verbose\"",
+    "electron:build": "npm run licenses:check && npm run build && electron-builder",
+    "test": "node --test tests/*.test.mjs",
+    "licenses:generate": "node scripts/notices.cjs --write",
+    "licenses:check": "node scripts/notices.cjs",
+    "release:check": "node scripts/verify-package.cjs",
+    "test:renderer": "npm run build && node tests/renderer.mjs",
+    "test:desktop": "npm run build && electron tests/desktop.cjs"
+  },
+  "dependencies": {
+    "@docen/docx": "^0.7.0",
+    "@sereneinserenade/tiptap-comment-extension": "^0.2.0",
+    "@tiptap/core": "^2.27.3",
+    "@tiptap/extension-color": "^2.27.3",
+    "@tiptap/extension-font-family": "^2.27.3",
+    "@tiptap/extension-highlight": "^2.27.3",
+    "@tiptap/extension-image": "^2.27.3",
+    "@tiptap/extension-link": "^2.27.3",
+    "@tiptap/extension-subscript": "^2.27.3",
+    "@tiptap/extension-superscript": "^2.27.3",
+    "@tiptap/extension-table": "^2.27.3",
+    "@tiptap/extension-table-cell": "^2.27.3",
+    "@tiptap/extension-table-header": "^2.27.3",
+    "@tiptap/extension-table-row": "^2.27.3",
+    "@tiptap/extension-text-align": "^2.27.3",
+    "@tiptap/extension-text-style": "^2.27.3",
+    "@tiptap/extension-underline": "^2.27.3",
+    "@tiptap/pm": "^2.27.3",
+    "@tiptap/react": "^2.27.3",
+    "@tiptap/starter-kit": "^2.27.3",
+    "lucide-react": "^1.91.0",
+    "mammoth": "^1.13.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tiptap-track-changes": "^0.2.1"
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/devtools": "^0.9.2",
+    "@vitejs/devtools-rolldown": "^0.9.2",
+    "@vitejs/devtools-vite": "^0.9.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "jsdom": "^26.1.0",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "wait-on": "^9.5.1"
+  },
+  "overrides": {
+    "@docen/docx": {
+      "@tiptap/core": "3.30.5",
+      "@tiptap/extension-link": "3.30.5",
+      "@tiptap/markdown": "3.30.5",
+      "@tiptap/pm": "3.30.5"
+    }
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "org.raveleaf.write",
+    "productName": "RaveLeaf Write",
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "electron/raveleaf-write.ico",
+      "target": "nsis"
+    },
+    "extraFiles": [
+      {
+        "from": ".",
+        "to": "legal",
+        "filter": [
+          "LICENSE",
+          "THIRD_PARTY_NOTICES.md",
+          "PRIVACY.md",
+          "README.md",
+          "licenses/NSIS-3.0.4.1.txt",
+          "licenses/electron-builder.txt"
+        ]
+      }
+    ],
+    "afterPack": "./scripts/verify-package.cjs"
+  },
+  "license": "MIT",
+  "author": "Darkwolf",
+  "description": "RaveLeaf Write desktop document editor"
+}
