@@ -1,0 +1,8 @@
+{
+  "appId": "org.raveleaf.write",
+  "appName": "RaveLeaf Write",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}
